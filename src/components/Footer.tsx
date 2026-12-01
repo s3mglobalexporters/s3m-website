@@ -102,8 +102,8 @@ export default function Footer() {
 				</a>
 
 				<p className="text-white/70 leading-relaxed max-w-md mb-10">
-					Fresh fruit and vegetable export from India, with sourcing,
-					documentation, and cold-chain support for international buyers.
+					Fresh fruit and vegetable export to Saudi Arabia and Qatar, with sourcing,
+					documentation, and cold-chain support.
 				</p>
 
 				{/* Contact info */}

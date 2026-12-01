@@ -7,15 +7,14 @@ import ProductDetail from '@/components/ProductDetail';
 import GlobalReach from '@/components/GlobalReach';
 import Process from '@/components/Process';
 import WhyChooseUs from '@/components/WhyChooseUs';
-import Testimonials from '@/components/Testimonials';
 import ContactWithGlobe from '@/components/ui/contact-with-globe';
 import Footer from '@/components/Footer';
 import { getProduct } from '@/data/products';
 
 const SITE_URL = 'https://www.s3mglobalexporters.com';
-const DEFAULT_TITLE = 'S3M Global Exporters | Fresh Fruit & Vegetable Export from India';
+const DEFAULT_TITLE = 'S3M Global Exporters | Fresh Produce Supply for Saudi Arabia & Qatar';
 const DEFAULT_DESCRIPTION =
-  'S3M Global Exporters helps international buyers source fresh fruits and vegetables from India, with practical sourcing, export documentation, and cold-chain support.';
+  'S3M Global Exporters supplies export-ready fresh fruits and vegetables to buyers in Saudi Arabia and Qatar.';
 const DEFAULT_IMAGE =
   'https://images.pexels.com/photos/868110/pexels-photo-868110.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
 
@@ -118,7 +117,6 @@ function App() {
             <GlobalReach />
             <Process />
             <WhyChooseUs />
-            <Testimonials />
             <ContactWithGlobe />
           </>
         )}

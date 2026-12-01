@@ -21,7 +21,7 @@ export const products: Product[] = [
     icon: 'citrus',
     season: 'Year-round',
     image:
-      'https://images.pexels.com/photos/14766928/pexels-photo-14766928.jpeg?auto=compress&cs=tinysrgb&w=1600',
+      'https://images.pexels.com/photos/1132047/pexels-photo-1132047.jpeg?auto=compress&cs=tinysrgb&w=1600',
     tagline: 'Export-grade conventional and organic fruit, graded and cooled for long-haul quality.',
     items: ['Mango', 'Banana', 'Pineapple', 'Pomegranate', 'Organic Range'],
     note: 'Commercially sourced fruit selected for export grade, variety, and destination requirements.',

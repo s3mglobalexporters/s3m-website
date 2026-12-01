@@ -57,13 +57,13 @@ export default function Hero() {
 
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6 animate-fade-in-up text-balance">
             Fresh from India,
-            <span className="block text-cream-300">delivered to the world.</span>
+            <span className="block text-cream-300">delivered to Saudi Arabia and Qatar.</span>
           </h1>
 
           <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-4 max-w-2xl animate-fade-in-up">
             S3M Global Exporters helps importers, wholesalers, distributors, retailers, and HORECA
-            buyers source export-ready fruits and vegetables — conventional and organic — from India
-            and Madagascar, through a clear, dependable temperature-controlled supply chain.
+            buyers in Saudi Arabia and Qatar source export-ready fruits and vegetables from India
+            through a clear, dependable temperature-controlled supply chain.
           </p>
           <p className="text-sm md:text-base text-cream-300/90 leading-relaxed mb-10 max-w-2xl animate-fade-in-up">
             Organic fruits and vegetables, Madagascar vanilla and cocoa, and seafood including
