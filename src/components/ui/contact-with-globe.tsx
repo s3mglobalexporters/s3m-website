@@ -736,7 +736,7 @@ export default function ContactWithGlobe({
 
     const category = productLabels[formData.product] || "Not selected";
     const subject = `Website Quote Request - ${category} - ${formData.name}`;
-    const body = `New website quote request
+    const content = `New website quote request
 
 Name: ${formData.name}
 Email: ${formData.email}
@@ -757,7 +757,11 @@ Submitted from: S3M Global Exporters website`;
         },
         body: JSON.stringify({
           subject,
-          body,
+          content,
+          body: content,
+          fromAddress: formData.email,
+          toAddress: "info@s3mglobalexporters.com",
+          replyTo: formData.email,
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -957,11 +961,12 @@ Submitted from: S3M Global Exporters website`;
 
                 <div className="flex flex-col gap-2">
                   <label className="text-xs font-semibold tracking-widest uppercase text-gray-400">
-                    Phone / WhatsApp
+                    Phone / WhatsApp *
                   </label>
                   <input
                     type="tel"
                     name="phone"
+                    required
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+966 5XX XXX XXXX"
@@ -971,10 +976,11 @@ Submitted from: S3M Global Exporters website`;
 
                 <div className="flex flex-col gap-2">
                   <label className="text-xs font-semibold tracking-widest uppercase text-gray-400">
-                    Produce Category
+                    Produce Category *
                   </label>
                   <select
                     name="product"
+                    required
                     value={formData.product}
                     onChange={handleChange}
                     className="w-full bg-cream-50 border border-cream-300 rounded-xl px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-500/10 transition-all duration-200"
