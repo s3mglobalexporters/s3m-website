@@ -770,8 +770,13 @@ Submitted from: S3M Global Exporters website`;
           category,
           product: category,
           name: formData.name,
-          message: formData.message,
+          message: content,
           source: "S3M Global Exporters website",
+          mailBody: content,
+          emailBody: content,
+          textContent: content,
+          htmlContent: content,
+          rawMessage: content,
         }),
       });
 
