@@ -79,7 +79,7 @@ interface CustomProjection extends d3.GeoProjection {
 const cityCoordinates: Record<string, [number, number]> = {
   "san francisco": [37.7749, -122.4194],
   "new york": [40.7128, -74.006],
-  london: [51.5074, -0.1278],
+  london: [51.5074, 139.6503],
   tokyo: [35.6762, 139.6503],
   paris: [48.8566, 2.3522],
   moscow: [55.7558, 37.6176],
@@ -701,6 +701,8 @@ export default function ContactWithGlobe({
   className,
 }: ContactWithGlobeProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -708,18 +710,52 @@ export default function ContactWithGlobe({
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    setSubmitting(true);
+    setSubmitError("");
+
+    const webhookUrl = import.meta.env.VITE_ZOHO_MAIL_WEBHOOK_URL as string | undefined;
+
+    if (!webhookUrl) {
+      setSubmitError("The email service is not configured. Please try again later.");
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          product: formData.product,
+          message: formData.message,
+          source: "S3M Global Exporters website",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Webhook request failed with status ${response.status}`);
+      }
+
+      setSubmitted(true);
       setFormData({
         name: "",
         email: "",
         product: "",
         message: "",
       });
-    }, 4000);
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch (error) {
+      console.error("Zoho webhook submission failed:", error);
+      setSubmitError("We could not send your request. Please try again or contact us by phone.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -923,10 +959,19 @@ export default function ContactWithGlobe({
                   />
                 </div>
 
-                <Button className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-accent-600 hover:bg-accent-700 text-white group">
-                  Send Request
+                <Button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-fit h-11 px-8 rounded-xl font-semibold text-sm bg-accent-600 hover:bg-accent-700 text-white group disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {submitting ? "Sending..." : "Send Request"}
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Button>
+                {submitError && (
+                  <p role="alert" className="text-sm text-red-600">
+                    {submitError}
+                  </p>
+                )}
               </form>
             )}
           </motion.div>
