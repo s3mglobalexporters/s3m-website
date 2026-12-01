@@ -706,6 +706,7 @@ export default function ContactWithGlobe({
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     product: "",
     message: "",
   });
@@ -723,6 +724,30 @@ export default function ContactWithGlobe({
       return;
     }
 
+    const productLabels: Record<string, string> = {
+      "fresh-fruits": "Fresh Fruits",
+      "fresh-vegetables": "Fresh Vegetables",
+      "plantation-products": "Plantation Products",
+      "spices-agri": "Spices & Agri Products",
+      "fish-seafood": "Fish & Seafood",
+      "custom-sourcing": "Custom Sourcing",
+      mixed: "Mixed / Multiple",
+    };
+
+    const category = productLabels[formData.product] || "Not selected";
+    const subject = `Website Quote Request - ${category} - ${formData.name}`;
+    const body = `New website quote request
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone / WhatsApp: ${formData.phone}
+Produce Category: ${category}
+
+Message:
+${formData.message || "No message provided"}
+
+Submitted from: S3M Global Exporters website`;
+
     try {
       const response = await fetch(webhookUrl, {
         method: "POST",
@@ -731,9 +756,12 @@ export default function ContactWithGlobe({
           "Content-Type": "text/plain;charset=UTF-8",
         },
         body: JSON.stringify({
+          subject,
+          body,
           name: formData.name,
           email: formData.email,
-          product: formData.product,
+          phone: formData.phone,
+          product: category,
           message: formData.message,
           source: "S3M Global Exporters website",
         }),
@@ -744,6 +772,7 @@ export default function ContactWithGlobe({
         setFormData({
           name: "",
           email: "",
+          phone: "",
           product: "",
           message: "",
         });
@@ -924,6 +953,20 @@ export default function ContactWithGlobe({
                       className="w-full bg-cream-50 border border-cream-300 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-500/10 transition-all duration-200"
                     />
                   </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs font-semibold tracking-widest uppercase text-gray-400">
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+966 5XX XXX XXXX"
+                    className="w-full bg-cream-50 border border-cream-300 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-500/10 transition-all duration-200"
+                  />
                 </div>
 
                 <div className="flex flex-col gap-2">
