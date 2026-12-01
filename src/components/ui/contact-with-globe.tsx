@@ -715,7 +715,7 @@ export default function ContactWithGlobe({
     setSubmitting(true);
     setSubmitError("");
 
-    const webhookUrl = import.meta.env.VITE_ZOHO_MAIL_WEBHOOK_URL as string | undefined;
+    const webhookUrl = import.meta.env.ZOHO_MAIL_WEBHOOK_URL as string | undefined;
 
     if (!webhookUrl) {
       setSubmitError("The email service is not configured. Please try again later.");
