@@ -749,32 +749,30 @@ ${formData.message || "No message provided"}
 Submitted from: S3M Global Exporters website`;
 
     try {
-      const mailPayload = new URLSearchParams({
-        subject,
-        content,
-        body: content,
-        fromAddress: formData.email,
-        from: formData.email,
-        toAddress: "info@s3mglobalexporters.com",
-        to: "info@s3mglobalexporters.com",
-        replyTo: formData.email,
-        email: formData.email,
-        phone: formData.phone,
-        number: formData.phone,
-        name: formData.name,
-        category,
-        product: category,
-        message: formData.message,
-        info: content,
-      });
-
       const response = await fetch(webhookUrl, {
         method: "POST",
         mode: "no-cors",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "Content-Type": "text/plain;charset=UTF-8",
         },
-        body: mailPayload.toString(),
+        body: JSON.stringify({
+          subject,
+          info: content,
+          content,
+          body: content,
+          mail: formData.email,
+          email: formData.email,
+          fromAddress: formData.email,
+          toAddress: "info@s3mglobalexporters.com",
+          replyTo: formData.email,
+          number: formData.phone,
+          phone: formData.phone,
+          category,
+          product: category,
+          name: formData.name,
+          message: formData.message,
+          source: "S3M Global Exporters website",
+        }),
       });
 
       if (response.type === "opaque" || response.ok) {
