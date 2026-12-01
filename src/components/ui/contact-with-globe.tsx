@@ -726,8 +726,9 @@ export default function ContactWithGlobe({
     try {
       const response = await fetch(webhookUrl, {
         method: "POST",
+        mode: "no-cors",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "text/plain;charset=UTF-8",
         },
         body: JSON.stringify({
           name: formData.name,
@@ -738,18 +739,19 @@ export default function ContactWithGlobe({
         }),
       });
 
-      if (!response.ok) {
+      if (response.type === "opaque" || response.ok) {
+        setSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          product: "",
+          message: "",
+        });
+        setTimeout(() => setSubmitted(false), 4000);
+      } else {
         throw new Error(`Webhook request failed with status ${response.status}`);
       }
 
-      setSubmitted(true);
-      setFormData({
-        name: "",
-        email: "",
-        product: "",
-        message: "",
-      });
-      setTimeout(() => setSubmitted(false), 4000);
     } catch (error) {
       console.error("Zoho webhook submission failed:", error);
       setSubmitError("We could not send your request. Please try again or contact us by phone.");
