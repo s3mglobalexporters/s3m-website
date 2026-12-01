@@ -24,11 +24,11 @@ const CONTACT_LINKS = [
     label: "info@s3mglobalexporters.com",
     href: "mailto:info@s3mglobalexporters.com",
   },
-  { icon: Phone, label: "+971 4 000 0000", href: "tel:+97140000000" },
+  { icon: Phone, label: "+91 81291257798", href: "tel:+9181291257798" },
   {
     icon: MapPin,
-    label: "Trade Center, Business Bay, Dubai",
-    href: "https://maps.google.com/?q=Business+Bay+Dubai",
+    label: "Kondotty, Kerala, India",
+    href: "https://maps.google.com/?q=Kondotty+Kerala+India",
   },
 ];
 
